@@ -108,7 +108,7 @@ export type Subuser = {
     password: string;
 };
 
-export type RotatingProxyBalance = {
+export type RotatingProxyBalanceWithOwner = {
     expiring: {
         expiresAt: string;
         traffic: {
@@ -128,6 +128,10 @@ export type RotatingProxyBalance = {
             availableGb: number;
         };
     };
+    /**
+     * Email of the account that owns the API key. Partners compare it with the email they top up, to warn when a key belongs to someone else.
+     */
+    email: string;
 };
 
 /**
@@ -265,6 +269,28 @@ export type StaticProxy = {
     ownedFrom: string | null;
     ownedUntil: string | null;
     lastSwapAt: string | null;
+};
+
+export type RotatingProxyBalance = {
+    expiring: {
+        expiresAt: string;
+        traffic: {
+            availableBytes: number;
+            availableGb: number;
+        };
+    };
+    nonExpiring: {
+        traffic: {
+            availableBytes: number;
+            availableGb: number;
+        };
+    };
+    total: {
+        traffic: {
+            availableBytes: number;
+            availableGb: number;
+        };
+    };
 };
 
 export type BrowserSession = {
@@ -1000,7 +1026,7 @@ export type GetRotatingProxyBalanceResponses = {
     /**
      * Rotating proxy traffic balance.
      */
-    200: RotatingProxyBalance;
+    200: RotatingProxyBalanceWithOwner;
 };
 
 export type GetRotatingProxyBalanceResponse = GetRotatingProxyBalanceResponses[keyof GetRotatingProxyBalanceResponses];

@@ -376,7 +376,7 @@
           "password"
         ]
       },
-      "RotatingProxyBalance": {
+      "RotatingProxyBalanceWithOwner": {
         "type": "object",
         "properties": {
           "expiring": {
@@ -467,12 +467,18 @@
             "required": [
               "traffic"
             ]
+          },
+          "email": {
+            "type": "string",
+            "description": "Email of the account that owns the API key. Partners compare it with the email they top up, to warn when a key belongs to someone else.",
+            "example": "user@example.com"
           }
         },
         "required": [
           "expiring",
           "nonExpiring",
-          "total"
+          "total",
+          "email"
         ]
       },
       "RotatingProxyTrafficUsage": {
@@ -899,6 +905,105 @@
           "ownedFrom",
           "ownedUntil",
           "lastSwapAt"
+        ]
+      },
+      "RotatingProxyBalance": {
+        "type": "object",
+        "properties": {
+          "expiring": {
+            "type": "object",
+            "properties": {
+              "expiresAt": {
+                "type": "string",
+                "example": "2026-01-25T08:33:30Z"
+              },
+              "traffic": {
+                "type": "object",
+                "properties": {
+                  "availableBytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "example": 10737418240
+                  },
+                  "availableGb": {
+                    "type": "number",
+                    "minimum": 0,
+                    "example": 10
+                  }
+                },
+                "required": [
+                  "availableBytes",
+                  "availableGb"
+                ]
+              }
+            },
+            "required": [
+              "expiresAt",
+              "traffic"
+            ]
+          },
+          "nonExpiring": {
+            "type": "object",
+            "properties": {
+              "traffic": {
+                "type": "object",
+                "properties": {
+                  "availableBytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "example": 10737418240
+                  },
+                  "availableGb": {
+                    "type": "number",
+                    "minimum": 0,
+                    "example": 10
+                  }
+                },
+                "required": [
+                  "availableBytes",
+                  "availableGb"
+                ]
+              }
+            },
+            "required": [
+              "traffic"
+            ]
+          },
+          "total": {
+            "type": "object",
+            "properties": {
+              "traffic": {
+                "type": "object",
+                "properties": {
+                  "availableBytes": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "example": 10737418240
+                  },
+                  "availableGb": {
+                    "type": "number",
+                    "minimum": 0,
+                    "example": 10
+                  }
+                },
+                "required": [
+                  "availableBytes",
+                  "availableGb"
+                ]
+              }
+            },
+            "required": [
+              "traffic"
+            ]
+          }
+        },
+        "required": [
+          "expiring",
+          "nonExpiring",
+          "total"
         ]
       },
       "BrowserSession": {
@@ -3288,7 +3393,7 @@
       "get": {
         "operationId": "getRotatingProxyBalance",
         "summary": "Get rotating proxy balance",
-        "description": "Returns rotating proxy traffic balance only. For account-level balances across products, use /v2/account/balances.",
+        "description": "Returns rotating proxy traffic balance and the email of the account that owns the API key. For account-level balances across products, use /v2/account/balances.",
         "tags": [
           "Rotating Proxy"
         ],
@@ -3298,9 +3403,10 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RotatingProxyBalance"
+                  "$ref": "#/components/schemas/RotatingProxyBalanceWithOwner"
                 },
                 "example": {
+                  "email": "user@example.com",
                   "expiring": {
                     "expiresAt": "2026-01-25T08:33:30Z",
                     "traffic": {
@@ -6708,7 +6814,7 @@
       "post": {
         "operationId": "createBrowserSessionLiveView",
         "summary": "Create a browser live view",
-        "description": "Returns a fresh live-view URL. It is rejected while a CDP relay is connected.",
+        "description": "Returns the live-view URL issued when the session started. It is rejected while a CDP relay is connected.",
         "tags": [
           "Cloud Browser"
         ],
