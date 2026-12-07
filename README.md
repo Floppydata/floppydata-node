@@ -136,6 +136,12 @@ Examples 01, 02, 05 and 06 spend Web Data requests, proxy traffic or browser tim
 The SDK follows semantic versioning, independently of the API version. While it
 is `0.x`, minor versions may contain breaking changes. See [CHANGELOG.md](CHANGELOG.md).
 
+## Links
+
+- **Docs:** [floppydata.com/docs/sdks](https://floppydata.com/docs/sdks) · [API Reference](https://floppydata.com/docs/api-reference/introduction)
+- **MCP server:** [`Floppydata/floppydata-mcp`](https://github.com/Floppydata/floppydata-mcp)
+- **Agent Skills:** [`Floppydata/floppydata-skills`](https://github.com/Floppydata/floppydata-skills)
+
 ## License
 
 MIT
