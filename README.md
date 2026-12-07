@@ -31,7 +31,7 @@ Keep the key on the server: anyone holding it can spend your balance.
 
 Every method takes one object with its parameters and returns `{ data, request, response }`.
 Parameters and responses are fully typed, and each method's documentation comes
-from the API reference at https://api.floppydata.net/docs.
+from the API reference at https://floppydata.com/docs/api-reference/introduction.
 
 ## Methods
 
