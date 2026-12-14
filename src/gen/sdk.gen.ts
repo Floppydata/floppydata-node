@@ -259,7 +259,7 @@ export class FloppyDataApi extends HeyApiClient {
     /**
      * Get rotating proxy balance
      *
-     * Returns rotating proxy traffic balance only. For account-level balances across products, use /v2/account/balances.
+     * Returns rotating proxy traffic balance and the email of the account that owns the API key. For account-level balances across products, use /v2/account/balances.
      */
     public getRotatingProxyBalance<ThrowOnError extends boolean = true>(options?: Options<never, ThrowOnError>): RequestResult<GetRotatingProxyBalanceResponses, GetRotatingProxyBalanceErrors, ThrowOnError> {
         return (options?.client ?? this.client).get<GetRotatingProxyBalanceResponses, GetRotatingProxyBalanceErrors, ThrowOnError>({
@@ -625,7 +625,7 @@ export class FloppyDataApi extends HeyApiClient {
     /**
      * Create a browser live view
      *
-     * Returns a fresh live-view URL. It is rejected while a CDP relay is connected.
+     * Returns a URL for watching and controlling the running browser. It can be opened while a CDP connection is active.
      */
     public createBrowserSessionLiveView<ThrowOnError extends boolean = true>(parameters: {
         sessionId: string;
